@@ -2,10 +2,9 @@
 
 Generated at: `2026-06-16T07:05:12.664445+00:00`
 
-This repository mirrors only the runtime files needed by the local
-`litellm-proxy` Headroom ONNX path. It does not claim ownership of the
-mirrored model assets. Raw model files are stored only inside split
-`.7z` archive volumes.
+This repository mirrors only the Headroom runtime files listed below.
+It does not claim ownership of the mirrored model assets. Raw model
+files are stored only inside split `.7z` archive volumes.
 
 ## chopratejas/kompress-v2-base
 

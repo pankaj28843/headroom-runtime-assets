@@ -1,8 +1,7 @@
 # Headroom Runtime Assets Mirror
 
 Public `.7z` mirror for the small set of Hugging Face assets needed by the
-local `litellm-proxy` Headroom ONNX runtime when direct Hugging Face access is
-blocked.
+Headroom ONNX runtime when direct Hugging Face access is blocked or unavailable.
 
 This repo intentionally stores **no raw model files**. The assets are inside
 32 MiB split archive volumes named `headroom-runtime-assets.7z.001`, `headroom-runtime-assets.7z.002`, and
@@ -20,18 +19,6 @@ Extract manually:
 git clone --depth 1 https://github.com/pankaj28843/headroom-runtime-assets.git /tmp/headroom-runtime-assets
 7z x -y -o/tmp/headroom-runtime-assets/extracted \
   /tmp/headroom-runtime-assets/headroom-runtime-assets.7z.001
-uv run stage_headroom_assets.py \
-  --kompress-src /tmp/headroom-runtime-assets/extracted/chopratejas/kompress-v2-base \
-  --modernbert-src /tmp/headroom-runtime-assets/extracted/answerdotai/ModernBERT-base
-```
-
-`litellm-proxy` does this automatically when enabled mode needs assets and
-`./data/huggingface` is incomplete:
-
-```bash
-HEADROOM_ASSETS_MIRROR_REPO=https://github.com/pankaj28843/headroom-runtime-assets.git \
-HEADROOM_ENABLED=true \
-uv run deploy-litellm.py temp-validate
 ```
 
 Upstream assets:
